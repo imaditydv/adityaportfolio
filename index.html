@@ -1,151 +1,359 @@
-// Portfolio interactions
-const menuBtn = document.querySelector(".menu-btn");
-const nav = document.querySelector(".navbar nav");
-if (menuBtn && nav) {
-  menuBtn.addEventListener("click", () => {
-    const opened = nav.classList.toggle("active");
-    menuBtn.setAttribute("aria-expanded", String(opened));
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("active");
-    menuBtn.setAttribute("aria-expanded", "false");
-  }));
-}
-const year = document.getElementById("year");
-if (year) year.textContent = new Date().getFullYear();
 
-// Copy email
-const copyEmail = document.getElementById("copyEmail");
-if (copyEmail) copyEmail.addEventListener("click", async () => {
-  const feedback = document.getElementById("copyFeedback");
-  try {
-    await navigator.clipboard.writeText("yaidta@gmail.com");
-    feedback.textContent = "Email address copied!";
-  } catch {
-    feedback.textContent = "Please copy this email: yaidta@gmail.com";
-  }
-});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aditya Yadav - B.Tech CSE Student, Web Developer and Technology Enthusiast.">
+    <title>Aditya Yadav | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
 
-// Simple offline portfolio assistant (not a live generative AI service)
-const chatForm = document.getElementById("chatForm");
-if (chatForm) {
-  const chatInput = document.getElementById("chatInput");
-  const chatWindow = document.getElementById("chatWindow");
-  const addChat = (message, who) => {
-    const item = document.createElement("div");
-    item.className = `chat-message ${who}`;
-    item.textContent = message;
-    chatWindow.appendChild(item);
-    chatWindow.scrollTop = chatWindow.scrollHeight;
-  };
-  chatForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const question = chatInput.value.trim();
-    if (!question) return;
-    addChat(question, "user");
-    const q = question.toLowerCase();
-    let answer = "I can help with information about Aditya's skills, projects, email, GitHub or LinkedIn. Try asking: 'What are your skills?'";
-    if (/skill|technology|tech stack|know/.test(q)) answer = "Aditya is learning HTML, CSS, JavaScript and Python, and uses GitHub for version control.";
-    else if (/project|pyq|website/.test(q)) answer = "Aditya has built a B.Tech PYQ website to help students access semester-wise previous-year questions. Visit it at https://sites.google.com/view/btecpyq/home";
-    else if (/email|contact|mail/.test(q)) answer = "You can contact Aditya at yaidta@gmail.com.";
-    else if (/github|code|repository/.test(q)) answer = "Aditya's GitHub profile is https://github.com/imaditydv";
-    else if (/linkedin/.test(q)) answer = "Connect with Aditya on LinkedIn: https://www.linkedin.com/in/aditya-yadav-9a0614454";
-    else if (/who|about|aditya|yourself/.test(q)) answer = "Aditya Yadav is a first-year B.Tech Computer Science Engineering student interested in technology, programming and building useful projects.";
-    else if (/hello|hi|hey/.test(q)) answer = "Hey! Thanks for visiting Aditya's portfolio. What would you like to know?";
-    addChat(answer, "bot");
-    chatInput.value = "";
-  });
-}
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="#home" class="logo"><span class="gradient-text">Aditya.</span></a>
 
-// Scientific calculator
-const calcDisplay = document.getElementById("calcDisplay");
-document.querySelectorAll("[data-calc]").forEach(button => {
-  button.addEventListener("click", () => {
-    const key = button.dataset.calc;
-    if (key === "clear") calcDisplay.value = "0";
-    else if (key === "back") calcDisplay.value = calcDisplay.value.length > 1 ? calcDisplay.value.slice(0, -1) : "0";
-    else if (key === "=") {
-      try {
-        let expression = calcDisplay.value
-          .replace(/×/g, "*").replace(/÷/g, "/")
-          .replace(/\bsin\(/g, "Math.sin((Math.PI/180)*")
-          .replace(/\bcos\(/g, "Math.cos((Math.PI/180)*")
-          .replace(/\btan\(/g, "Math.tan((Math.PI/180)*")
-          .replace(/\bsqrt\(/g, "Math.sqrt(");
-        if (!/^[0-9+\-*/().\sMathPIa-z]+$/.test(expression) || /[a-z]/i.test(expression.replace(/Math|PI|sin|cos|tan|sqrt/g, ""))) throw new Error("Invalid");
-        const result = Function(`"use strict"; return (${expression})`)();
-        if (!Number.isFinite(result)) throw new Error("Invalid");
-        calcDisplay.value = String(Number(result.toFixed(10)));
-      } catch { calcDisplay.value = "Error"; }
-    } else {
-      if (calcDisplay.value === "0" || calcDisplay.value === "Error") calcDisplay.value = key;
-      else calcDisplay.value += key;
-    }
-  });
-});
+        <button class="menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
 
-// CGPA: simple arithmetic mean of entered semester SGPAs
-const sgpaRows = document.getElementById("sgpaRows");
-document.getElementById("addSemester").addEventListener("click", () => {
-  const count = sgpaRows.querySelectorAll(".sgpa-row").length + 1;
-  const row = document.createElement("div");
-  row.className = "sgpa-row";
-  const label = document.createElement("label");
-  label.textContent = `Semester ${count} SGPA`;
-  const input = document.createElement("input");
-  input.className = "sgpa-input";
-  input.type = "number"; input.min = "0"; input.max = "10"; input.step = "0.01";
-  input.placeholder = "e.g. 8.2";
-  row.append(label, input);
-  sgpaRows.appendChild(row);
-});
-document.getElementById("calculateCgpa").addEventListener("click", () => {
-  const inputs = [...document.querySelectorAll(".sgpa-input")];
-  const values = inputs.map(input => input.value.trim()).filter(value => value !== "").map(Number);
-  const result = document.getElementById("cgpaResult");
-  if (!values.length || values.some(value => !Number.isFinite(value) || value < 0 || value > 10)) {
-    result.textContent = "Please enter valid SGPA values from 0 to 10.";
-    return;
-  }
-  const cgpa = values.reduce((sum, value) => sum + value, 0) / values.length;
-  result.textContent = `Your estimated CGPA: ${cgpa.toFixed(2)} / 10`;
-});
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#tools">Tools</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
 
-// Typing speed test
-const typingPrompt = document.getElementById("typingPrompt");
-const typingInput = document.getElementById("typingInput");
-const typingTimer = document.getElementById("typingTimer");
-const typingResult = document.getElementById("typingResult");
-const sentences = [
-  "The quick brown fox jumps over the lazy dog.",
-  "Learning to code takes patience practice and consistency.",
-  "Small steps every day can lead to remarkable progress."
-];
-let remaining = 60, interval = null, testStartedAt = 0, activeSentence = sentences[0];
-function finishTyping() {
-  clearInterval(interval); interval = null; typingInput.disabled = true;
-  const typed = typingInput.value;
-  const elapsed = Math.max(1, (Date.now() - testStartedAt) / 60000);
-  const words = typed.trim() ? typed.trim().split(/\s+/).length : 0;
-  let correct = 0;
-  for (let i = 0; i < Math.min(typed.length, activeSentence.length); i++) if (typed[i] === activeSentence[i]) correct++;
-  const accuracy = typed.length ? Math.round(correct / typed.length * 100) : 0;
-  const wpm = Math.round(words / elapsed);
-  typingResult.textContent = `Time finished · WPM: ${wpm} · Accuracy: ${accuracy}%`;
-}
-document.getElementById("startTyping").addEventListener("click", () => {
-  clearInterval(interval);
-  activeSentence = sentences[Math.floor(Math.random() * sentences.length)];
-  typingPrompt.textContent = activeSentence;
-  typingInput.value = ""; typingInput.disabled = false; typingInput.focus();
-  remaining = 60; typingTimer.textContent = "60s";
-  typingResult.textContent = "Test running...";
-  testStartedAt = Date.now();
-  interval = setInterval(() => {
-    remaining--; typingTimer.textContent = `${remaining}s`;
-    if (remaining <= 0) finishTyping();
-  }, 1000);
-});
-typingInput.addEventListener("input", () => {
-  if (typingInput.value.length >= activeSentence.length && interval) finishTyping();
-});
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-tag">
+                <i class="fas fa-code"></i> Welcome to my portfolio
+            </span>
+
+            <h1>Hi, I'm <span class="gradient-text">Aditya Yadav</span></h1>
+
+            <h2>B.Tech CSE Student | Future Developer</h2>
+
+            <p>
+                I am a Computer Science Engineering student passionate about
+                technology, programming and building useful digital projects.
+                I enjoy learning new skills and turning ideas into reality.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">Explore My Work <i class="fas fa-arrow-right"></i></a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+        <p class="section-subtitle">A little introduction about me</p>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <h3><i class="fas fa-user-astronaut"></i> Who Am I?</h3>
+                <br>
+                <p>
+                    Hello! I am Aditya Yadav, a B.Tech Computer Science
+                    Engineering student. I am interested in web development,
+                    programming and exploring new technologies.
+                </p>
+                <br>
+                <p>
+                    My goal is to improve my technical skills, build meaningful
+                    projects and grow as a software developer.
+                </p>
+            </div>
+
+            <div class="info-list">
+                <div class="info-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                    <p>B.Tech - Computer Science Engineering</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-laptop-code"></i> Interest</h3>
+                    <p>Web Development, Programming and Technology</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-rocket"></i> Goal</h3>
+                    <p>Become a skilled software developer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <div class="container">
+        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+        <p class="section-subtitle">Technologies I am learning and working with</p>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3><i class="fab fa-html5"></i> Frontend</h3>
+                <div class="skill-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3><i class="fas fa-code"></i> Programming</h3>
+                <div class="skill-tags">
+                    <span>Python</span>
+                    <span>Programming Basics</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3><i class="fas fa-tools"></i> Tools</h3>
+                <div class="skill-tags">
+                    <span>GitHub</span>
+                    <span>VS Code</span>
+                    <span>Git</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="container">
+        <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
+        <p class="section-subtitle">Some things I have created</p>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-book-open"></i></div>
+                <p class="project-type">Education Website</p>
+                <h3>B.Tech PYQ Website</h3>
+                <p>
+                    A website created to help B.Tech students access
+                    previous-year question papers and study resources.
+                </p>
+                <div class="project-links">
+                    <a href="https://sites.google.com/view/btecpyq/home" target="_blank" rel="noopener noreferrer">
+                        Visit My Website <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-globe"></i></div>
+                <p class="project-type">Personal Website</p>
+                <h3>My Portfolio</h3>
+                <p>
+                    My personal portfolio showcasing my skills, projects,
+                    learning journey and contact information.
+                </p>
+                <div class="project-links">
+                    <a href="https://imaditydv.github.io/adityaportfolio/" target="_blank" rel="noopener noreferrer">
+                        Visit Portfolio <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+    <div class="container">
+        <h2 class="section-title">Interactive <span class="gradient-text">Tools</span></h2>
+        <p class="section-subtitle">Useful tools you can try on this website</p>
+
+        <div class="tools-grid">
+
+            <!-- AI ASSISTANT -->
+            <div class="tool-card">
+                <h3><i class="fas fa-robot"></i> Portfolio AI Assistant</h3>
+                <p>Ask me about Aditya, his skills, projects or contact details.</p>
+
+                <div class="chat-box" id="chatWindow">
+                    <div class="chat-message bot">
+                        Hey! I am Aditya's portfolio assistant. Ask me something!
+                    </div>
+                </div>
+
+                <form id="chatForm">
+                    <div class="chat-input-row">
+                        <input class="tool-input" id="chatInput" type="text"
+                               placeholder="Ask something..." required>
+                        <button class="btn" type="submit">Send</button>
+                    </div>
+                </form>
+                <small>Note: This is an offline portfolio assistant, not a live ChatGPT connection.</small>
+            </div>
+
+            <!-- SCIENTIFIC CALCULATOR -->
+            <div class="tool-card">
+                <h3><i class="fas fa-calculator"></i> Scientific Calculator</h3>
+                <p>Perform basic and scientific calculations.</p>
+
+                <input type="text" class="calculator-display"
+                       id="calcDisplay" value="0" readonly>
+
+                <div class="calculator-grid">
+                    <button data-calc="clear">AC</button>
+                    <button data-calc="back">DEL</button>
+                    <button data-calc="(">(</button>
+                    <button data-calc=")">)</button>
+
+                    <button data-calc="sin(">sin</button>
+                    <button data-calc="cos(">cos</button>
+                    <button data-calc="tan(">tan</button>
+                    <button data-calc="/">÷</button>
+
+                    <button data-calc="7">7</button>
+                    <button data-calc="8">8</button>
+                    <button data-calc="9">9</button>
+                    <button data-calc="*">×</button>
+
+                    <button data-calc="4">4</button>
+                    <button data-calc="5">5</button>
+                    <button data-calc="6">6</button>
+                    <button data-calc="-">−</button>
+
+                    <button data-calc="1">1</button>
+                    <button data-calc="2">2</button>
+                    <button data-calc="3">3</button>
+                    <button data-calc="+">+</button>
+
+                    <button data-calc="0">0</button>
+                    <button data-calc=".">.</button>
+                    <button data-calc="pi">π</button>
+                    <button data-calc="=">=</button>
+
+                    <button data-calc="sqrt(">√</button>
+                    <button data-calc="log(">log</button>
+                    <button data-calc="^">xʸ</button>
+                    <button data-calc="!">!</button>
+                </div>
+            </div>
+
+            <!-- CGPA CALCULATOR -->
+            <div class="tool-card">
+                <h3><i class="fas fa-graduation-cap"></i> CGPA Calculator</h3>
+                <p>Enter your semester SGPA to calculate your average CGPA.</p>
+
+                <div id="sgpaRows">
+                    <div class="sgpa-row">
+                        <label>Semester 1 SGPA</label>
+                        <input class="tool-input sgpa-input" type="number"
+                               min="0" max="10" step="0.01" placeholder="e.g. 8.2">
+                    </div>
+                    <div class="sgpa-row">
+                        <label>Semester 2 SGPA</label>
+                        <input class="tool-input sgpa-input" type="number"
+                               min="0" max="10" step="0.01" placeholder="e.g. 8.5">
+                    </div>
+                </div>
+
+                <div class="tool-buttons">
+                    <button type="button" id="addSemester">+ Add Semester</button>
+                    <button type="button" id="calculateCGPA">Calculate CGPA</button>
+                </div>
+
+                <div class="tool-result" id="cgpaResult">Your CGPA will appear here.</div>
+            </div>
+
+            <!-- TYPING TEST -->
+            <div class="tool-card">
+                <h3><i class="fas fa-keyboard"></i> Typing Speed Test</h3>
+                <p>Improve your typing speed and accuracy.</p>
+
+                <div class="tool-result" id="typingText">
+                    Practice makes a person better. Keep learning and improving your skills every day.
+                </div>
+
+                <textarea class="tool-textarea" id="typingInput"
+                          rows="4" placeholder="Start typing the above text here..."></textarea>
+
+                <div class="tool-buttons">
+                    <button type="button" id="startTyping">Start Test</button>
+                    <button type="button" id="resetTyping">Reset</button>
+                </div>
+
+                <div class="tool-result" id="typingResult">
+                    Your typing speed will appear here.
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+        <p class="section-subtitle">Feel free to connect with me</p>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:yaidta@gmail.com">yaidta@gmail.com</a></p>
+                    <button type="button" class="btn btn-outline" id="copyEmail">
+                        Copy Email
+                    </button>
+                    <p id="copyFeedback"></p>
+                </div>
+            </div>
+
+            <a class="contact-card" href="https://www.linkedin.com/in/aditya-yadav-9a0614454"
+               target="_blank" rel="noopener noreferrer">
+                <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                <div>
+                    <h3>LinkedIn</h3>
+                    <p>Connect with me professionally</p>
+                </div>
+            </a>
+
+            <a class="contact-card" href="https://github.com/imaditydv"
+               target="_blank" rel="noopener noreferrer">
+                <div class="contact-icon"><i class="fab fa-github"></i></div>
+                <div>
+                    <h3>GitHub</h3>
+                    <p>Explore my repositories</p>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p>Designed & Built by <span class="gradient-text">Aditya Yadav</span></p>
+        <p>© <span id="year"></span> All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
