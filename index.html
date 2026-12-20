@@ -4,356 +4,260 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aditya Yadav - B.Tech CSE Student, Web Developer and Technology Enthusiast.">
-    <title>Aditya Yadav | Portfolio</title>
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Aditya - BTech CSE student, developer and builder of useful digital projects.">
+
+    <title>Aditya | Developer Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<header class="navbar">
-    <div class="container nav-container">
-        <a href="#home" class="logo"><span class="gradient-text">Aditya.</span></a>
+    <div class="page-glow"></div>
 
-        <button class="menu-btn" aria-label="Toggle navigation" aria-expanded="false">
-            <i class="fas fa-bars"></i>
-        </button>
+    <header class="navbar">
+        <a href="#home" class="logo">ADITYA<span>.</span></a>
 
-        <nav class="nav-links">
+        <nav class="nav-links" id="navLinks">
             <a href="#home">Home</a>
             <a href="#about">About</a>
-            <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-            <a href="#tools">Tools</a>
+            <a href="#skills">Skills</a>
             <a href="#contact">Contact</a>
         </nav>
-    </div>
-</header>
 
-<!-- HERO -->
-<section class="hero" id="home">
-    <div class="container">
-        <div class="hero-content">
-            <span class="hero-tag">
-                <i class="fas fa-code"></i> Welcome to my portfolio
-            </span>
+        <a href="https://github.com/imaditydv" target="_blank" rel="noopener" class="nav-button">
+            GitHub <i class="fa-brands fa-github"></i>
+        </a>
 
-            <h1>Hi, I'm <span class="gradient-text">Aditya Yadav</span></h1>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
 
-            <h2>B.Tech CSE Student | Future Developer</h2>
+    <main>
 
-            <p>
-                I am a Computer Science Engineering student passionate about
-                technology, programming and building useful digital projects.
-                I enjoy learning new skills and turning ideas into reality.
-            </p>
+        <!-- HERO -->
+        <section class="hero section" id="home">
+            <div class="hero-content reveal">
+                <p class="eyebrow"><span class="status-dot"></span> AVAILABLE TO LEARN & BUILD</p>
 
-            <div class="hero-buttons">
-                <a href="#projects" class="btn">Explore My Work <i class="fas fa-arrow-right"></i></a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
-            </div>
-        </div>
-    </div>
-</section>
+                <h1>
+                    Hi, I'm Aditya.<br>
+                    I build <span class="muted-text">digital</span><br>
+                    experiences.
+                </h1>
 
-<!-- ABOUT -->
-<section id="about">
-    <div class="container">
-        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-        <p class="section-subtitle">A little introduction about me</p>
-
-        <div class="about-grid">
-            <div class="about-card">
-                <h3><i class="fas fa-user-astronaut"></i> Who Am I?</h3>
-                <br>
-                <p>
-                    Hello! I am Aditya Yadav, a B.Tech Computer Science
-                    Engineering student. I am interested in web development,
-                    programming and exploring new technologies.
+                <p class="hero-description">
+                    BTech CSE student and aspiring developer.
+                    I enjoy building practical projects, exploring technology
+                    and turning ideas into useful digital experiences.
                 </p>
-                <br>
-                <p>
-                    My goal is to improve my technical skills, build meaningful
-                    projects and grow as a software developer.
-                </p>
-            </div>
 
-            <div class="info-list">
-                <div class="info-card">
-                    <h3><i class="fas fa-graduation-cap"></i> Education</h3>
-                    <p>B.Tech - Computer Science Engineering</p>
-                </div>
-
-                <div class="info-card">
-                    <h3><i class="fas fa-laptop-code"></i> Interest</h3>
-                    <p>Web Development, Programming and Technology</p>
-                </div>
-
-                <div class="info-card">
-                    <h3><i class="fas fa-rocket"></i> Goal</h3>
-                    <p>Become a skilled software developer</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-    <div class="container">
-        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
-        <p class="section-subtitle">Technologies I am learning and working with</p>
-
-        <div class="skills-grid">
-            <div class="skill-card">
-                <h3><i class="fab fa-html5"></i> Frontend</h3>
-                <div class="skill-tags">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3><i class="fas fa-code"></i> Programming</h3>
-                <div class="skill-tags">
-                    <span>Python</span>
-                    <span>Programming Basics</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3><i class="fas fa-tools"></i> Tools</h3>
-                <div class="skill-tags">
-                    <span>GitHub</span>
-                    <span>VS Code</span>
-                    <span>Git</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-    <div class="container">
-        <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
-        <p class="section-subtitle">Some things I have created</p>
-
-        <div class="projects-grid">
-
-            <div class="project-card">
-                <div class="project-icon"><i class="fas fa-book-open"></i></div>
-                <p class="project-type">Education Website</p>
-                <h3>B.Tech PYQ Website</h3>
-                <p>
-                    A website created to help B.Tech students access
-                    previous-year question papers and study resources.
-                </p>
-                <div class="project-links">
-                    <a href="https://sites.google.com/view/btecpyq/home" target="_blank" rel="noopener noreferrer">
-                        Visit My Website <i class="fas fa-external-link-alt"></i>
+                <div class="hero-buttons">
+                    <a href="#projects" class="primary-btn ripple-btn">
+                        Explore Projects <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="secondary-btn ripple-btn">
+                        Contact Me
                     </a>
                 </div>
+
+                <div class="social-links">
+                    <a href="https://github.com/imaditydv" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/aditya-yadav-9a0614454" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:yaidta@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+                </div>
             </div>
 
-            <div class="project-card">
-                <div class="project-icon"><i class="fas fa-globe"></i></div>
-                <p class="project-type">Personal Website</p>
-                <h3>My Portfolio</h3>
-                <p>
-                    My personal portfolio showcasing my skills, projects,
-                    learning journey and contact information.
-                </p>
-                <div class="project-links">
-                    <a href="https://imaditydv.github.io/adityaportfolio/" target="_blank" rel="noopener noreferrer">
-                        Visit Portfolio <i class="fas fa-external-link-alt"></i>
+            <div class="hero-side reveal">
+                <div class="hero-card">
+                    <span class="card-label">A DEVELOPER IN PROGRESS</span>
+                    <div class="hero-symbol"><i class="fa-solid fa-code"></i></div>
+                    <h3>Learn.<br>Build.<br>Repeat.</h3>
+                    <div class="card-line"></div>
+                    <p>Curiosity drives the process.</p>
+                    <span class="hero-card-index">01 / 01</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about section" id="about">
+            <div class="section-heading reveal">
+                <p class="eyebrow">GET TO KNOW ME</p>
+                <h2>About <span>Me</span></h2>
+            </div>
+
+            <div class="about-content reveal">
+                <div class="about-text">
+                    <h3>Curious mind. Continuous learner.</h3>
+                    <p>
+                        I'm Aditya, a Computer Science and Engineering student
+                        interested in programming, web development and technology.
+                    </p>
+                    <p>
+                        I like learning by building real projects. From browser-based
+                        tools to student-focused platforms, I enjoy experimenting
+                        with ideas and improving my skills with every project.
+                    </p>
+                </div>
+
+                <div class="about-info">
+                    <div class="info-item"><span>NAME</span><strong>Aditya</strong></div>
+                    <div class="info-item"><span>EDUCATION</span><strong>BTech CSE</strong></div>
+                    <div class="info-item"><span>FOCUS</span><strong>Web Development</strong></div>
+                    <div class="info-item"><span>LOCATION</span><strong>India</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="projects section" id="projects">
+            <div class="section-heading reveal">
+                <p class="eyebrow">A SELECTION OF MY WORK</p>
+                <h2>Featured <span>Projects</span></h2>
+                <p class="section-description">Things I've built while learning, experimenting and solving problems.</p>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fa-solid fa-hand"></i></div>
+                        <span class="project-number">01</span>
+                    </div>
+                    <h3>GestureX</h3>
+                    <p>A browser-based finger counter that uses camera-based hand tracking to detect hands and count fingers in real time.</p>
+                    <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://github.com/imaditydv?tab=repositories" target="_blank" rel="noopener" class="project-link">
+                        View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
-                </div>
-            </div>
+                </article>
 
-        </div>
-    </div>
-</section>
-
-<!-- TOOLS -->
-<section id="tools">
-    <div class="container">
-        <h2 class="section-title">Interactive <span class="gradient-text">Tools</span></h2>
-        <p class="section-subtitle">Useful tools you can try on this website</p>
-
-        <div class="tools-grid">
-
-            <!-- AI ASSISTANT -->
-            <div class="tool-card">
-                <h3><i class="fas fa-robot"></i> Portfolio AI Assistant</h3>
-                <p>Ask me about Aditya, his skills, projects or contact details.</p>
-
-                <div class="chat-box" id="chatWindow">
-                    <div class="chat-message bot">
-                        Hey! I am Aditya's portfolio assistant. Ask me something!
+                <article class="project-card reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <span class="project-number">02</span>
                     </div>
-                </div>
+                    <h3>BTech PYQ Website</h3>
+                    <p>A student-focused platform to access semester-wise previous year question papers and academic resources.</p>
+                    <div class="tech-tags"><span>HTML</span><span>CSS</span><span>Education</span></div>
+                    <a href="https://sites.google.com/view/btecpyq/home" target="_blank" rel="noopener" class="project-link">
+                        Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
 
-                <form id="chatForm">
-                    <div class="chat-input-row">
-                        <input class="tool-input" id="chatInput" type="text"
-                               placeholder="Ask something..." required>
-                        <button class="btn" type="submit">Send</button>
-                    </div>
-                </form>
-                <small>Note: This is an offline portfolio assistant, not a live ChatGPT connection.</small>
+            </div>
+        </section>
+
+        <!-- AI AND UTILITY TOOLS -->
+        <section class="tools section" id="tools">
+            <div class="section-heading reveal">
+                <p class="eyebrow">MORE THINGS I'VE BUILT</p>
+                <h2>AI & Utility <span>Tools</span></h2>
+                <p class="section-description">
+                    Four useful tools, collected inside one GitHub repository.
+                </p>
             </div>
 
-            <!-- SCIENTIFIC CALCULATOR -->
-            <div class="tool-card">
-                <h3><i class="fas fa-calculator"></i> Scientific Calculator</h3>
-                <p>Perform basic and scientific calculations.</p>
+            <div class="tools-grid">
 
-                <input type="text" class="calculator-display"
-                       id="calcDisplay" value="0" readonly>
+                <a class="tool-card reveal" href="https://github.com/imaditydv?tab=repositories" target="_blank" rel="noopener">
+                    <div class="tool-icon"><i class="fa-solid fa-robot"></i></div>
+                    <span class="tool-index">TOOL 01</span>
+                    <h3>AI Assistant</h3>
+                    <p>An interactive assistant interface designed to help with everyday queries.</p>
+                    <span class="tool-open">Explore <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
 
-                <div class="calculator-grid">
-                    <button data-calc="clear">AC</button>
-                    <button data-calc="back">DEL</button>
-                    <button data-calc="(">(</button>
-                    <button data-calc=")">)</button>
+                <a class="tool-card reveal" href="https://github.com/imaditydv?tab=repositories" target="_blank" rel="noopener">
+                    <div class="tool-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <span class="tool-index">TOOL 02</span>
+                    <h3>Scientific Calculator</h3>
+                    <p>A calculator interface for common and scientific mathematical operations.</p>
+                    <span class="tool-open">Explore <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
 
-                    <button data-calc="sin(">sin</button>
-                    <button data-calc="cos(">cos</button>
-                    <button data-calc="tan(">tan</button>
-                    <button data-calc="/">÷</button>
+                <a class="tool-card reveal" href="https://github.com/imaditydv?tab=repositories" target="_blank" rel="noopener">
+                    <div class="tool-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <span class="tool-index">TOOL 03</span>
+                    <h3>CGPA Calculator</h3>
+                    <p>A student utility to calculate CGPA from academic grade information.</p>
+                    <span class="tool-open">Explore <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
 
-                    <button data-calc="7">7</button>
-                    <button data-calc="8">8</button>
-                    <button data-calc="9">9</button>
-                    <button data-calc="*">×</button>
+                <a class="tool-card reveal" href="https://github.com/imaditydv?tab=repositories" target="_blank" rel="noopener">
+                    <div class="tool-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <span class="tool-index">TOOL 04</span>
+                    <h3>Typing Speed Test</h3>
+                    <p>A typing practice tool to test speed and accuracy through timed exercises.</p>
+                    <span class="tool-open">Explore <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
 
-                    <button data-calc="4">4</button>
-                    <button data-calc="5">5</button>
-                    <button data-calc="6">6</button>
-                    <button data-calc="-">−</button>
-
-                    <button data-calc="1">1</button>
-                    <button data-calc="2">2</button>
-                    <button data-calc="3">3</button>
-                    <button data-calc="+">+</button>
-
-                    <button data-calc="0">0</button>
-                    <button data-calc=".">.</button>
-                    <button data-calc="pi">π</button>
-                    <button data-calc="=">=</button>
-
-                    <button data-calc="sqrt(">√</button>
-                    <button data-calc="log(">log</button>
-                    <button data-calc="^">xʸ</button>
-                    <button data-calc="!">!</button>
-                </div>
             </div>
 
-            <!-- CGPA CALCULATOR -->
-            <div class="tool-card">
-                <h3><i class="fas fa-graduation-cap"></i> CGPA Calculator</h3>
-                <p>Enter your semester SGPA to calculate your average CGPA.</p>
+            <div class="repository-note reveal">
+                <i class="fa-brands fa-github"></i>
+                <span>All four tools are part of one repository.</span>
+                <a href="https://github.com/imaditydv?tab=repositories" target="_blank" rel="noopener">Find it on GitHub</a>
+            </div>
+        </section>
 
-                <div id="sgpaRows">
-                    <div class="sgpa-row">
-                        <label>Semester 1 SGPA</label>
-                        <input class="tool-input sgpa-input" type="number"
-                               min="0" max="10" step="0.01" placeholder="e.g. 8.2">
-                    </div>
-                    <div class="sgpa-row">
-                        <label>Semester 2 SGPA</label>
-                        <input class="tool-input sgpa-input" type="number"
-                               min="0" max="10" step="0.01" placeholder="e.g. 8.5">
-                    </div>
-                </div>
-
-                <div class="tool-buttons">
-                    <button type="button" id="addSemester">+ Add Semester</button>
-                    <button type="button" id="calculateCGPA">Calculate CGPA</button>
-                </div>
-
-                <div class="tool-result" id="cgpaResult">Your CGPA will appear here.</div>
+        <!-- SKILLS -->
+        <section class="skills section" id="skills">
+            <div class="section-heading reveal">
+                <p class="eyebrow">MY TOOLKIT</p>
+                <h2>Skills & <span>Technologies</span></h2>
             </div>
 
-            <!-- TYPING TEST -->
-            <div class="tool-card">
-                <h3><i class="fas fa-keyboard"></i> Typing Speed Test</h3>
-                <p>Improve your typing speed and accuracy.</p>
+            <div class="skills-grid reveal">
+                <div class="skill-item"><i class="fa-brands fa-html5"></i><span>HTML5</span></div>
+                <div class="skill-item"><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></div>
+                <div class="skill-item"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+                <div class="skill-item"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="skill-item"><i class="fa-solid fa-code"></i><span>C Programming</span></div>
+                <div class="skill-item"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+            </div>
+        </section>
 
-                <div class="tool-result" id="typingText">
-                    Practice makes a person better. Keep learning and improving your skills every day.
-                </div>
+        <!-- CONTACT -->
+        <section class="contact section" id="contact">
+            <div class="contact-box reveal">
+                <p class="eyebrow">HAVE SOMETHING IN MIND?</p>
+                <h2>Let's make<br><span>something useful.</span></h2>
+                <p>Interested in connecting, sharing ideas or discussing technology? Feel free to reach out.</p>
 
-                <textarea class="tool-textarea" id="typingInput"
-                          rows="4" placeholder="Start typing the above text here..."></textarea>
+                <a href="mailto:yaidta@gmail.com" class="primary-btn ripple-btn">
+                    Get in Touch <i class="fa-solid fa-arrow-right"></i>
+                </a>
 
-                <div class="tool-buttons">
-                    <button type="button" id="startTyping">Start Test</button>
-                    <button type="button" id="resetTyping">Reset</button>
-                </div>
-
-                <div class="tool-result" id="typingResult">
-                    Your typing speed will appear here.
+                <div class="contact-socials">
+                    <a href="https://github.com/imaditydv" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/aditya-yadav-9a0614454" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:yaidta@gmail.com">Email</a>
                 </div>
             </div>
+        </section>
 
-        </div>
-    </div>
-</section>
+    </main>
 
-<!-- CONTACT -->
-<section id="contact">
-    <div class="container">
-        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
-        <p class="section-subtitle">Feel free to connect with me</p>
+    <footer class="footer">
+        <a href="#home" class="logo">ADITYA<span>.</span></a>
+        <p>Designed & built by Aditya.</p>
+        <p>© <span id="year"></span> All rights reserved.</p>
+    </footer>
 
-        <div class="contact-grid">
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
 
-            <div class="contact-card">
-                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                <div>
-                    <h3>Email</h3>
-                    <p><a href="mailto:yaidta@gmail.com">yaidta@gmail.com</a></p>
-                    <button type="button" class="btn btn-outline" id="copyEmail">
-                        Copy Email
-                    </button>
-                    <p id="copyFeedback"></p>
-                </div>
-            </div>
-
-            <a class="contact-card" href="https://www.linkedin.com/in/aditya-yadav-9a0614454"
-               target="_blank" rel="noopener noreferrer">
-                <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
-                <div>
-                    <h3>LinkedIn</h3>
-                    <p>Connect with me professionally</p>
-                </div>
-            </a>
-
-            <a class="contact-card" href="https://github.com/imaditydv"
-               target="_blank" rel="noopener noreferrer">
-                <div class="contact-icon"><i class="fab fa-github"></i></div>
-                <div>
-                    <h3>GitHub</h3>
-                    <p>Explore my repositories</p>
-                </div>
-            </a>
-
-        </div>
-    </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-    <div class="container">
-        <p>Designed & Built by <span class="gradient-text">Aditya Yadav</span></p>
-        <p>© <span id="year"></span> All Rights Reserved.</p>
-    </div>
-</footer>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
