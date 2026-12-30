@@ -68,6 +68,11 @@ button{cursor:pointer}
 .project-art i{position:absolute;right:30px;top:25px;font-size:32px;color:#aaa}
 .pyq-art{background:repeating-linear-gradient(135deg,#161616,#161616 10px,#1c1c1c 10px,#1c1c1c 11px)}
 .pyq-art>span{font:700 40px var(--display);margin-right:14px}.pyq-art .accent{color:#777}.pyq-art strong{font:700 60px var(--display);letter-spacing:-4px}
+.parkgrid-art{background:radial-gradient(circle at 50% 45%,#263c32 0%,#111a16 48%,#101010 76%);flex-direction:column;gap:9px}
+.parkgrid-art:before{border-color:#9be7b333;width:190px;height:190px}
+.parkgrid-mark{font:700 76px var(--display);line-height:1;color:#a6e6b8;text-shadow:0 0 35px #65d98a55}
+.parkgrid-art strong{font:600 17px var(--display);letter-spacing:8px;color:#e4f5e8}
+.parkgrid-art i{color:#a6e6b8}
 .project-info{display:flex;justify-content:space-between;align-items:center}.project-info h3{font:600 19px var(--display)}.project-info p{font-size:11px;color:#999;margin-top:4px}.arrow{font-size:24px;transition:transform .2s}.project-card:hover .arrow{transform:translate(4px,-4px)}
 .tag-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.tag-list span{border:1px solid #303030;color:#999;padding:5px 9px;font-size:9px;border-radius:20px}
 .tools-section{padding-top:80px}
