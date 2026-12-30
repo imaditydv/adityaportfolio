@@ -287,3 +287,25 @@ function finishTyping() {
 
 $("#resetTyping").addEventListener("click", resetTyping);
 resetTyping();
+
+
+// Subtle interactive 3D tilt for the personal profile card
+const profileCard = document.querySelector("#profileCard");
+const profileCardWrap = document.querySelector("#profileCardWrap");
+
+if (profileCard && profileCardWrap && window.matchMedia("(pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  profileCardWrap.addEventListener("pointermove", event => {
+    const rect = profileCardWrap.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const rotateY = (x - 0.5) * 13;
+    const rotateX = (0.5 - y) * 11;
+    profileCard.style.setProperty("--tilt-x", rotateX.toFixed(2) + "deg");
+    profileCard.style.setProperty("--tilt-y", rotateY.toFixed(2) + "deg");
+  });
+  profileCardWrap.addEventListener("pointerleave", () => {
+    profileCard.style.setProperty("--tilt-x", "0deg");
+    profileCard.style.setProperty("--tilt-y", "0deg");
+  });
+}
