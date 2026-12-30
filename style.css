@@ -173,3 +173,5 @@ footer p,footer>a:last-child{font-size:10px;color:#888}
 @media(max-width:650px){.hero-visual{height:auto;min-height:0;padding:24px 0 55px}.profile-card-wrap{width:min(100%,350px);margin:auto}.profile-card{padding:14px;border-radius:19px}.profile-card-orbit.orbit-a{width:370px;height:370px}.profile-card-orbit.orbit-b{width:400px;height:400px}.profile-card-details h2{font-size:27px}.profile-photo-frame{aspect-ratio:3/4}}
 @media(max-width:390px){.profile-card-wrap{width:100%}.profile-card{padding:11px}.profile-card-details{align-items:flex-start;flex-direction:column}.profile-socials{align-self:flex-end}.profile-card-note{max-width:260px}}
 @media(prefers-reduced-motion:reduce){.profile-card{transition:none}.profile-socials a{transition:none}}
+
+
